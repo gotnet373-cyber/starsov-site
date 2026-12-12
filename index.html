@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STARSOV — Купить Telegram Stars и пополнить Steam</title>
+  <meta name="description" content="Быстрая и выгодная покупка Telegram Stars, Premium и пополнение Steam. Без лишних шагов.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05050a;
+      --card: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f2f4f8;
+      --muted: #9aa3b5;
+      --accent: #2AABEE;
+      --gold: #FFD54F;
+      --gold-soft: #FFE082;
+      --success: #34d399;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ===== Animated space background ===== */
+    .space {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 120% 80% at 50% -20%, #1a1040 0%, transparent 55%),
+        radial-gradient(ellipse 80% 50% at 80% 60%, #0d1b3a 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 10% 80%, #1a0a2e 0%, transparent 45%),
+        #05050a;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--duration) ease-in-out infinite;
+      opacity: 0;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: var(--opacity); transform: scale(1); }
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.9), transparent);
+      border-radius: 50%;
+      animation: shoot 4s linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes shoot {
+      0% { transform: translateX(0) translateY(0) rotate(-35deg); opacity: 0; }
+      5% { opacity: 1; }
+      30% { opacity: 1; }
+      100% { transform: translateX(600px) translateY(350px) rotate(-35deg); opacity: 0; }
+    }
+
+    /* ===== Layout ===== */
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* ===== Header ===== */
+    header {
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 5, 10, 0.65);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--gold), #FF9800);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      box-shadow: 0 0 20px rgba(255, 213, 79, 0.35);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2AABEE, #1E96D1);
+      color: white;
+      box-shadow: 0 4px 24px rgba(42, 171, 238, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(42, 171, 238, 0.5);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #FFD54F, #FFB300);
+      color: #1a1200;
+      box-shadow: 0 4px 24px rgba(255, 213, 79, 0.3);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255, 213, 79, 0.45);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .btn-lg {
+      padding: 16px 32px;
+      font-size: 1.05rem;
+      border-radius: 16px;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(42, 171, 238, 0.12);
+      border: 1px solid rgba(42, 171, 238, 0.25);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: #7dd3fc;
+      margin-bottom: 24px;
+    }
+
+    .badge span {
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--success);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    h1 .highlight {
+      background: linear-gradient(135deg, var(--gold), #FF9800);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+      padding-top: 20px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ===== Cards ===== */
+    .section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 40px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(255, 213, 79, 0.06), transparent 60%);
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 213, 79, 0.2);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+      background: rgba(255, 213, 79, 0.12);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 650;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ===== Features list ===== */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 18px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(42, 171, 238, 0.15);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .feature strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .feature span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ===== CTA ===== */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(42, 171, 238, 0.15), rgba(255, 213, 79, 0.08));
+      border: 1px solid rgba(42, 171, 238, 0.25);
+      border-radius: 24px;
+      padding: 48px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 213, 79, 0.15), transparent 70%);
+      top: -100px;
+      right: -80px;
+      pointer-events: none;
+    }
+
+    .cta-box h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: 40px 0 50px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 600px) {
+      .hero {
+        padding: 50px 0 40px;
+      }
+      .stats {
+        gap: 20px;
+      }
+      .btn-lg {
+        width: 100%;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="space"></div>
+  <div class="stars" id="stars"></div>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">★</div>
+        STARSOV
+      </a>
+      <a href="https://t.me/starsov?start=r1249014147" class="btn btn-primary" target="_blank" rel="noopener">
+        Открыть бота
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="badge">
+          <span></span>
+          Работает 24/7 · Мгновенное зачисление
+        </div>
+        <h1>
+          Купи <span class="highlight">Telegram Stars</span><br>
+          и пополни Steam
+        </h1>
+        <p class="hero-desc">
+          Выгодные цены, моментальная доставка на любой аккаунт. Без KYC, без лишних шагов — просто открой бота.
+        </p>
+        <div class="hero-actions">
+          <a href="https://t.me/starsov?start=r1249014147" class="btn btn-gold btn-lg" target="_blank" rel="noopener">
+            ★ Купить Stars
+          </a>
+          <a href="https://t.me/starsov?start=r1249014147" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">
+            Пополнить Steam
+          </a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value">3M+</div>
+            <div class="stat-label">пользователей</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">~11 сек</div>
+            <div class="stat-label">среднее время</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">24/7</div>
+            <div class="stat-label">поддержка</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Что можно купить</h2>
+        <p class="section-sub">Всё в одном боте — быстро и удобно</p>
+        <div class="grid">
+          <div class="card">
+            <div class="card-icon">⭐</div>
+            <h3>Telegram Stars</h3>
+            <p>Пополняй баланс звёзд себе или другу. Выгоднее, чем через App Store / Google Play. Зачисление за секунды.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💎</div>
+            <h3>Telegram Premium</h3>
+            <p>Оформи подписку Premium на любой аккаунт. Укажи @username — и всё готово.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎮</div>
+            <h3>Пополнение Steam</h3>
+            <p>Пополни баланс Steam быстро и безопасно. Поддержка популярных способов оплаты.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section class="section" style="padding-top: 20px;">
+      <div class="container">
+        <h2 class="section-title">Почему выбирают STARSOV</h2>
+        <p class="section-sub">Проверено миллионами пользователей</p>
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <div>
+              <strong>Мгновенно</strong>
+              <span>Звёзды приходят за 10–20 секунд</span>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🛡️</div>
+            <div>
+              <strong>Безопасно</strong>
+              <span>Без передачи пароля и KYC</span>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">💰</div>
+            <div>
+              <strong>Выгодно</strong>
+              <span>Цены ниже официальных магазинов</span>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🌙</div>
+            <div>
+              <strong>Всегда онлайн</strong>
+              <span>Бот работает круглосуточно</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Как это работает</h2>
+        <p class="section-sub">Всего 3 простых шага</p>
+        <div class="grid">
+          <div class="card">
+            <div class="card-icon" style="background: rgba(42,171,238,0.15);">1</div>
+            <h3>Открой бота</h3>
+            <p>Нажми кнопку ниже или найди @starsov в Telegram</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background: rgba(42,171,238,0.15);">2</div>
+            <h3>Выбери товар</h3>
+            <p>Stars, Premium или пополнение Steam — укажи количество и username</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background: rgba(42,171,238,0.15);">3</div>
+            <h3>Оплати и получи</h3>
+            <p>Оплати удобным способом — звёзды приходят автоматически</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Готов купить Stars?</h2>
+          <p>Перейди в бота прямо сейчас — займёт меньше минуты</p>
+          <a href="https://t.me/starsov?start=r1249014147" class="btn btn-gold btn-lg" target="_blank" rel="noopener">
+            ★ Открыть STARSOV
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        Бот: <a href="https://t.me/starsov?start=r1249014147" target="_blank" rel="noopener">@starsov</a> ·
+        Новости: <a href="https://t.me/StarsovNews" target="_blank" rel="noopener">@StarsovNews</a>
+      </p>
+      <p style="margin-top: 8px; font-size: 0.8rem; opacity: 0.7;">
+        Неофициальный лендинг · Все операции происходят внутри Telegram-бота
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Generate twinkling stars
+    const starsContainer = document.getElementById('stars');
+    const starCount = 120;
+
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 2.2 + 0.6;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.setProperty('--opacity', (Math.random() * 0.7 + 0.3).toFixed(2));
+      star.style.setProperty('--duration', (Math.random() * 4 + 2).toFixed(1) + 's');
+      star.style.animationDelay = (Math.random() * 5).toFixed(1) + 's';
+      starsContainer.appendChild(star);
+    }
+
+    // Occasional shooting stars
+    function createShootingStar() {
+      const s = document.createElement('div');
+      s.className = 'shooting-star';
+      s.style.left = Math.random() * 60 + '%';
+      s.style.top = Math.random() * 40 + '%';
+      s.style.animationDelay = '0s';
+      starsContainer.appendChild(s);
+      setTimeout(() => s.remove(), 4000);
+    }
+
+    setInterval(createShootingStar, 3500);
+    setTimeout(createShootingStar, 1200);
+  </script>
+</body>
+</html>
